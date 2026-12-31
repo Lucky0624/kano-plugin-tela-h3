@@ -15,7 +15,7 @@ const renderer=createRenderer({
  insertStaticContent(t,p){const n=node('html');n.text=t;p.children.push(n);n.parent=p;return [n,n]}
 })
 
-const root='E:\\AI\\Tela'
+const root='C:\\MockTela'
 const host={gpus:[{vendor:'nvidia',name:'RTX 5060 Ti',memoryTotal:16*2**30}],memory:{total:32*2**30}}
 const storage=new Map()
 const files=new Map()

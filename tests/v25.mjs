@@ -12,7 +12,7 @@ globalThis.ShadowRoot??=class{}
   {id:'environment',label:'环境与模型',order:25},
   {id:'native',label:'原生与调试',order:45}
  ],'Expected exact 3-tab Plan B layout without standalone flows tab')
- assert.equal(plugin.recipes[0].version,'2.5.1')
+ assert.equal(plugin.recipes[0].version,'2.6.0')
 }
 
 // 2. Studio end-to-end: Character Library CRUD, multi-character cast ordering + tag remap,
@@ -30,7 +30,7 @@ globalThis.ShadowRoot??=class{}
   insertStaticContent(t,p){const n=node('html');n.text=t;p.children.push(n);n.parent=p;return [n,n]}
  })
 
- const root='E:\\AI\\Tela'
+ const root='C:\\MockTela'
  const host={gpus:[{vendor:'nvidia',name:'RTX 5060 Ti',memoryTotal:16*2**30}],memory:{total:32*2**30}}
  const storage=new Map()
  const files=new Map()

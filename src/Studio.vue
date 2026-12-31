@@ -755,7 +755,7 @@ async function enqueueSelectedFlows(){
  <video v-else-if="clip&&!active" :key="clip" :src="clip" controls playsinline preload="metadata" @error="error='内嵌播放器无法解码或文件已移动。请打开成片目录查看原片。'"></video>
  <div v-else class="th-blank"><svg width="64" height="52" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="6" width="54" height="40" rx="7"/><path d="M27 18l13 8-13 8z" fill="currentColor"/></svg><b>{{active?'正在生成视频':'在这里预览生成的视频'}}</b><p>本机推理　·　24 fps　·　MP4</p></div>
  </div>
- <div v-if="active" class="th-progress">{{active.project?active.project+' / ':''}}{{active.label?active.label+' · ':''}}{{active.phase==='queued'?'排队中':'生成中'}}　{{active.progress}}%　·　种子 {{active.seed}} <button v-if="active.phase==='queued'" @click="cancel(active)">取消排队</button><progress :value="active.progress" max="100"/></div>
+ <div v-if="active" class="th-progress">{{active.project?active.project+' / ':''}}{{active.label?active.label+' · ':''}}{{active.phase==='queued'?'排队中':'生成中'}}　{{active.progress}}%　·　种子 {{active.seed}} <button v-if="active.phase==='queued'" @click="cancel(active)">取消排队</button><small v-if="active.phase!=='queued'" class="th-stop-hint">推理进行中引擎不支持单独取消；如需强行中止，请在 Kano 停止 Tela 服务。</small><progress :value="active.progress" max="100"/></div>
  <div v-if="queuedJobs.length" class="th-queuebar"><span>待发队列 {{queuedJobs.length}} 条{{paused?'（已暂停自动派发）':'（当前完成后自动连续生成）'}}</span><button @click="togglePause">{{paused?'继续派发':'暂停派发'}}</button></div>
  <p v-if="preview&&!active">{{labelOf(preview.model)}}　·　种子 {{preview.seed}}　·　约 {{preview.elapsed}} 秒{{preview.file?'　·　'+preview.file:''}}</p>
  </section>

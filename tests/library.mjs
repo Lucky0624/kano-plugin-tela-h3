@@ -10,10 +10,10 @@ const renderer=createRenderer({
  parentNode:n=>n.parent,nextSibling:n=>n.parent?.children[n.parent.children.indexOf(n)+1],
  insertStaticContent(t,p){const n=node('html');n.text=t;p.children.push(n);n.parent=p;return [n,n]}
 })
-const root='E:\\AI\\Tela',other='K:\\用户 软件\\Tela 兼容'
+const root='C:\\MockTela',other='D:\\MockApps\\Tela 兼容'
 const installed={pluginId:'tela-h3',id:'app',name:'Tela H3',path:root,params:{},status:'stopped'}
 let instances=[],pick='',preview=0,confirm=false,writes=0
-const dirs=new Map([['E:\\AI',['Tela','Other']],['K:\\用户 软件',['Tela 兼容']]])
+const dirs=new Map([['C:\\',['MockTela','Other']],['D:\\MockApps',['Tela 兼容']]])
 const paths=new Set()
 for(const p of [root,other]){
  for(const name of ['tela.exe','tela.dll'])paths.add(p+'\\bin\\'+name)
@@ -28,7 +28,7 @@ const api={
  ui:{openDirectory:async()=>pick,openFile:async()=>pick,confirm:async()=>confirm,previewRecipe:async r=>{assert.equal(r,plugin.recipes[0]);preview++}}
 }
 assert(await plugin.app.detect(root,api))
-assert(!await plugin.app.detect('E:\\AI\\NotTela',api))
+assert(!await plugin.app.detect('C:\\NotTela',api))
 const discovery=await plugin.app.discoverImport(root,api)
 assert.equal(discovery.binaryPath,root+'\\bin\\tela.exe')
 assert.equal(discovery.initialParams.engineRoot,'')
@@ -52,7 +52,7 @@ await click('查找本机 Tela')
 assert(text(tree).includes(root))
 await flat(tree).find(n=>n.tag==='button'&&text(n).trim()==='准备导入'&&text(n.parent.parent).includes(root)).props.onClick({});await settle()
 assert(flat(tree).some(n=>n.tag==='input'&&n.props.value===root))
-pick='K:\\用户 软件'
+pick='D:\\MockApps'
 await click('指定范围')
 assert(text(tree).includes(other))
 pick=other+'\\bin\\tela.exe'
@@ -60,7 +60,7 @@ await click('选择 tela.exe')
 pick=other+'\\bin'
 await click('选择目录')
 assert.equal([...data.values()][0].length,2)
-pick='K:\\invalid\\other.exe'
+pick='D:\\invalid\\other.exe'
 await click('选择 tela.exe')
 assert(text(tree).includes('请选择名为'))
 app.unmount()

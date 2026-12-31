@@ -5,7 +5,7 @@ globalThis.Document??=class{}
 globalThis.ShadowRoot??=class{}
 
 const strategy=plugin.app.launchProvider.strategy
-const root='E:\\AI\\Tela'
+const root='C:\\MockTela'
 const gpu={vendor:'nvidia',name:'RTX 5060 Ti',memoryTotal:16*2**30}
 const host={gpus:[gpu],memory:{total:32*2**30}}
 

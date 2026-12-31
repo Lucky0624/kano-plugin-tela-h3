@@ -1,14 +1,22 @@
 {
   "name": "kano-plugin-tela-h3",
-  "version": "2.5.1",
-  "description": "查找或下载原版 Tela，三 Tab 创作台内置角色库/RefMod、多人物六段式、视频动作复刻、多 LoRA 叠加、官方 options 协议与项目制归档。",
+  "version": "2.6.0",
+  "description": "查找或下载原版 Tela 0.6.3，提供三 Tab 独立视频创作台（角色库/RefMod、多人物六段式、视频动作复刻、多 LoRA 叠加、官方 INT4 轻量档与 HF 镜像下载）。",
   "type": "module",
+  "license": "MIT",
+  "author": "Lucky0624",
+  "homepage": "https://github.com/Lucky0624/kano-plugin-tela-h3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucky0624/kano-plugin-tela-h3.git"
+  },
   "keywords": [
     "kano-plugin"
   ],
   "files": [
     "plugin.json",
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "kano": {
     "manifest": "plugin.json"
@@ -27,7 +35,7 @@
     "build": "kano-plugin build",
     "check": "vue-tsc --noEmit && kano-plugin check",
     "pack": "kano-plugin pack",
-    "test": "npm run build && node tests/check.mjs && node tests/library.mjs && node tests/v24.mjs && node tests/v25.mjs && node tests/v251.mjs && npm run build:native && node tests/native.mjs",
+    "test": "npm run build && node tests/check.mjs && node tests/library.mjs && node tests/v24.mjs && node tests/v25.mjs && node tests/v251.mjs && node tests/v26.mjs && npm run build:native && node tests/native.mjs",
     "build:native": "tsc src/native.ts --strict --skipLibCheck --declaration --target ES2022 --module ESNext --moduleResolution bundler --outDir native-api"
   }
 }
