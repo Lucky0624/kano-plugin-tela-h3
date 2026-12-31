@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "id": "tela-h3",
+  "name": "Tela H3",
+  "version": "2.5.1",
+  "description": "查找或下载原版 Tela，三 Tab 创作台内置角色库/RefMod、多人物六段式、视频动作复刻、多 LoRA 叠加、官方 options 协议与项目制归档。",
+  "author": "Local",
+  "keywords": [
+    "kano-plugin"
+  ],
+  "engines": {
+    "kano": "^1.2.0",
+    "pluginSdk": "^1.5.4"
+  },
+  "runtime": {
+    "entry": "./dist/entry.js",
+    "style": "./dist/style.css"
+  },
+  "permissions": {
+    "http": true,
+    "shell": [
+      "openFolder"
+    ],
+    "fs": [
+      "read",
+      "write"
+    ],
+    "storage": true,
+    "systemMetrics": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "kano-plugin-tela-h3",
+  "version": "2.5.1",
+  "description": "查找或下载原版 Tela，三 Tab 创作台内置角色库/RefMod、多人物六段式、视频动作复刻、多 LoRA 叠加、官方 options 协议与项目制归档。",
+  "type": "module",
+  "keywords": [
+    "kano-plugin"
+  ],
+  "files": [
+    "plugin.json",
+    "dist"
+  ],
+  "kano": {
+    "manifest": "plugin.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@syncshio/kano-plugin-sdk": "1.5.4",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.2.5"
+  },
+  "scripts": {
+    "build": "kano-plugin build",
+    "check": "vue-tsc --noEmit && kano-plugin check",
+    "pack": "kano-plugin pack",
+    "test": "npm run build && node tests/check.mjs && node tests/library.mjs && node tests/v24.mjs && node tests/v25.mjs && node tests/v251.mjs && npm run build:native && node tests/native.mjs",
+    "build:native": "tsc src/native.ts --strict --skipLibCheck --declaration --target ES2022 --module ESNext --moduleResolution bundler --outDir native-api"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tela-h3-native-local",
+  "version": "2.3.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": "./node.mjs",
+    "./native": "./native.js"
+  }
+}
